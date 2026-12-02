@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI SQL Agent</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header>
+            <div class="logo">🤖</div>
+
+            <div>
+                <h1>AI SQL Agent</h1>
+                <p>Ask questions in English and get database results instantly.</p>
+            </div>
+
+            <div class="status">
+                <span id="statusDot"></span>
+                <span id="statusText">Checking...</span>
+            </div>
+        </header>
+
+
+        <!-- Main Content -->
+        <main>
+
+            <section class="question-section">
+
+                <h2>Ask Your Database</h2>
+
+                <p class="description">
+                    Enter your question in natural language.
+                    AI will generate SQL and retrieve the results.
+                </p>
+
+                <textarea
+                    id="question"
+                    placeholder="Example: Show all products with price greater than 1000">
+                </textarea>
+
+                <div class="button-group">
+
+                    <button id="askBtn" onclick="askQuestion()">
+                        ✨ Ask AI
+                    </button>
+
+                    <button class="clear-btn" onclick="clearResults()">
+                        Clear
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- Example Questions -->
+            <section class="examples">
+
+                <h3>Try asking</h3>
+
+                <div class="example-list">
+
+                    <button onclick="setQuestion('Show all products')">
+                        Show all products
+                    </button>
+
+                    <button onclick="setQuestion('Count total products')">
+                        Count total products
+                    </button>
+
+                    <button onclick="setQuestion('Show products with price greater than 1000')">
+                        Products above 1000
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- Results -->
+            <section class="results-section">
+
+                <h2>AI Response</h2>
+
+                <div id="loading" class="loading hidden">
+                    Generating SQL and fetching results...
+                </div>
+
+                <div id="error" class="error hidden"></div>
+
+                <div id="result" class="result-box">
+                    <p class="placeholder">
+                        Your database results will appear here.
+                    </p>
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- Footer -->
+        <footer>
+            Built with FastAPI, LangChain, Ollama and MySQL
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

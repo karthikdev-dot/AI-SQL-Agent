@@ -1,0 +1,11 @@
+
+@"
+venv/
+venv1/
+__pycache__/
+*.pyc
+.env
+node_modules/
+dist/
+.vscode/
+"@ | Set-Content .gitignore
