@@ -1,3 +1,4 @@
+
 from langchain_ollama import ChatOllama
 from langchain_core.prompts import PromptTemplate
 from langchain_core.output_parsers import StrOutputParser
@@ -18,19 +19,21 @@ You are an expert MySQL query generator.
 
 Your task is to convert the user's question into a valid MySQL SELECT query.
 
-DATABASE SCHEMA:
+AVAILABLE DATABASES AND TABLES:
 {database_schema}
 
 RULES:
 1. Generate only SELECT queries.
 2. Never generate INSERT, UPDATE, DELETE, DROP, ALTER or TRUNCATE.
-3. Use only tables and columns available in the provided schema.
-4. Use correct MySQL syntax.
-5. Do not invent table names or column names.
-6. Return only the SQL query.
-7. Do not include markdown or explanations.
-8. If the question cannot be answered using the provided schema,
-   do not invent a query.
+3. Use only databases, tables and columns available in the schema.
+4. Multiple databases are available.
+5. Always use database_name.table_name when accessing tables.
+6. Use the correct database for each table.
+7. Use correct MySQL syntax.
+8. Never invent database, table or column names.
+9. Return only the SQL query.
+10. Do not include Markdown or explanations.
+11. If the question cannot be answered using the schema, return INVALID.
 
 USER QUESTION:
 {user_question}
@@ -44,7 +47,7 @@ SQL QUERY:
 parser = StrOutputParser()
 
 
-# 4. Create LangChain pipeline using LCEL
+# 4. Create LangChain pipeline
 chain = sql_prompt | llm | parser
 
 
@@ -68,4 +71,9 @@ def generate_sql(user_question: str, schema: dict):
     if response.endswith("```"):
         response = response[:-3]
 
-    return response.strip()
+    response = response.strip()
+
+    if response.upper() == "INVALID":
+        raise ValueError("Question cannot be answered using available database schema")
+
+    return response

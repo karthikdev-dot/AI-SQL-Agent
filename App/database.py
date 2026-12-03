@@ -27,28 +27,48 @@ engine = create_engine(
 )
 
 
-# Dynamic Database Schema Retrieval
+# Retrieve all accessible user databases and their tables
 def get_database_schema():
 
     inspector = inspect(engine)
 
     schema = {}
 
-    # Retrieve all table names
-    tables = inspector.get_table_names()
+    # System databases to exclude
+    excluded_databases = {
+        "information_schema",
+        "mysql",
+        "performance_schema",
+        "sys"
+    }
 
-    for table in tables:
+    # Get all accessible databases
+    databases = inspector.get_schema_names()
 
-        # Retrieve columns for each table
-        columns = inspector.get_columns(table)
+    for database in databases:
 
-        schema[table] = []
+        if database.lower() in excluded_databases:
+            continue
 
-        for column in columns:
+        schema[database] = {}
 
-            schema[table].append({
-                "column_name": column["name"],
-                "data_type": str(column["type"])
-            })
+        # Get all tables inside each database
+        tables = inspector.get_table_names(schema=database)
+
+        for table in tables:
+
+            columns = inspector.get_columns(
+                table,
+                schema=database
+            )
+
+            schema[database][table] = []
+
+            for column in columns:
+
+                schema[database][table].append({
+                    "column_name": column["name"],
+                    "data_type": str(column["type"])
+                })
 
     return schema
